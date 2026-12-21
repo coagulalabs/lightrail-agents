@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "lightrail": {
+      "url": "https://www.lightrail.exchange/api/agent/mcp"
+    }
+  }
+}
