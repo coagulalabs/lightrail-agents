@@ -1,0 +1,16 @@
+{
+  "name": "@lightrail-exchange/sdk",
+  "version": "0.1.0",
+  "description": "Client for LightRail's agent API: non-custodial cross-chain swap and bridge quotes and unsigned transactions",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "keywords": ["lightrail", "defi", "swap", "bridge", "dex-aggregator", "ai-agents", "mcp"],
+  "homepage": "https://www.lightrail.exchange/llms.txt",
+  "repository": { "type": "git", "url": "git+https://github.com/coagulalabs/lightrail-agents.git", "directory": "packages/sdk" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

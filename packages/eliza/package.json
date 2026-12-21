@@ -1,0 +1,27 @@
+{
+  "name": "@lightrail-exchange/plugin-lightrail",
+  "version": "0.1.0",
+  "description": "LightRail plugin for ElizaOS: best-route swap and bridge quotes and prefilled swap links, no key needed",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "@lightrail-exchange/sdk": "^0.1.0" },
+  "peerDependencies": { "@elizaos/core": ">=1.0.0" },
+  "devDependencies": { "@elizaos/core": "^1.7.2" },
+  "keywords": ["elizaos", "elizaos-plugins", "plugin", "lightrail", "swap", "bridge", "defi", "ai-agents"],
+  "homepage": "https://www.lightrail.exchange/llms.txt",
+  "repository": { "type": "git", "url": "git+https://github.com/coagulalabs/lightrail-agents.git", "directory": "packages/eliza" },
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "LIGHTRAIL_API_KEY": { "type": "string", "description": "Optional LightRail agent key; raises rate limits", "required": false },
+      "LIGHTRAIL_REFERRER": { "type": "string", "description": "Optional 0x wallet credited for trades made through swap links", "required": false },
+      "LIGHTRAIL_BASE_URL": { "type": "string", "description": "Optional; defaults to https://www.lightrail.exchange", "required": false }
+    }
+  }
+}

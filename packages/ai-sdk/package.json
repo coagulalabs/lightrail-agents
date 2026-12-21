@@ -1,0 +1,19 @@
+{
+  "name": "@lightrail-exchange/ai-sdk",
+  "version": "0.1.0",
+  "description": "LightRail tools for the Vercel AI SDK: cross-chain swap and bridge quotes, swap links, and swaps from your own wallet",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "@lightrail-exchange/sdk": "^0.1.0" },
+  "peerDependencies": { "ai": ">=5.0.0", "zod": "^3.25.76 || ^4.1.8" },
+  "devDependencies": { "ai": "^7.1.16", "zod": "^4.3.5" },
+  "keywords": ["ai-sdk", "vercel-ai", "tools", "lightrail", "swap", "bridge", "defi", "ai-agents"],
+  "homepage": "https://www.lightrail.exchange/llms.txt",
+  "repository": { "type": "git", "url": "git+https://github.com/coagulalabs/lightrail-agents.git", "directory": "packages/ai-sdk" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@lightrail-exchange/goat",
+  "version": "0.1.0",
+  "description": "LightRail plugin for the GOAT SDK: best-route cross-chain swaps and bridges from the agent's own wallet",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "@lightrail-exchange/sdk": "^0.1.0" },
+  "peerDependencies": { "@goat-sdk/core": ">=0.5.0", "@goat-sdk/wallet-evm": ">=0.3.0", "zod": "^3.23.8" },
+  "devDependencies": { "@goat-sdk/core": "^0.5.0", "@goat-sdk/wallet-evm": "^0.3.0", "zod": "^3.25.76" },
+  "keywords": ["goat-sdk", "goat", "plugin", "lightrail", "swap", "bridge", "defi", "ai-agents"],
+  "homepage": "https://www.lightrail.exchange/llms.txt",
+  "repository": { "type": "git", "url": "git+https://github.com/coagulalabs/lightrail-agents.git", "directory": "packages/goat" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

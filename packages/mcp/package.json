@@ -1,0 +1,17 @@
+{
+  "name": "@lightrail-exchange/mcp",
+  "version": "0.1.0",
+  "description": "LightRail MCP server over stdio: cross-chain swap and bridge quotes and unsigned transactions for AI agents",
+  "type": "module",
+  "bin": { "lightrail-mcp": "dist/index.js" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "tsc -p tsconfig.json && chmod +x dist/index.js" },
+  "mcpName": "io.github.coagulalabs/lightrail",
+  "keywords": ["mcp", "model-context-protocol", "lightrail", "defi", "swap", "bridge", "ai-agents"],
+  "homepage": "https://www.lightrail.exchange/llms.txt",
+  "repository": { "type": "git", "url": "git+https://github.com/coagulalabs/lightrail-agents.git", "directory": "packages/mcp" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}

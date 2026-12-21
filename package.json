@@ -1,0 +1,23 @@
+{
+  "name": "lightrail-agents",
+  "private": true,
+  "description": "LightRail plugins for agent frameworks",
+  "workspaces": [
+    "packages/sdk",
+    "packages/mcp",
+    "packages/agentkit",
+    "packages/goat",
+    "packages/eliza",
+    "packages/ai-sdk"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run build && node --test packages/*/test/*.test.mjs",
+    "test:live": "LIGHTRAIL_LIVE=1 node --test packages/*/test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^22.10.0"
+  },
+  "engines": { "node": ">=20" }
+}

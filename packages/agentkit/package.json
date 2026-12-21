@@ -1,0 +1,19 @@
+{
+  "name": "@lightrail-exchange/agentkit",
+  "version": "0.1.0",
+  "description": "LightRail action provider for Coinbase AgentKit: best-route cross-chain swaps and bridges from the agent's own wallet",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "@lightrail-exchange/sdk": "^0.1.0" },
+  "peerDependencies": { "@coinbase/agentkit": ">=0.10.0", "zod": "^3.23.8" },
+  "devDependencies": { "@coinbase/agentkit": "^0.10.4", "zod": "^3.25.76" },
+  "keywords": ["agentkit", "coinbase", "action-provider", "lightrail", "swap", "bridge", "defi"],
+  "homepage": "https://www.lightrail.exchange/llms.txt",
+  "repository": { "type": "git", "url": "git+https://github.com/coagulalabs/lightrail-agents.git", "directory": "packages/agentkit" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
