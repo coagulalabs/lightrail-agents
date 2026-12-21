@@ -1,23 +1,54 @@
 name: Publish to npm
-# Push a tag like v0.1.0 to publish every package. Needs the NPM_TOKEN secret
-# (an automation token for the @lightrail-exchange npm org).
+# Push a tag like v0.1.0 to stage every package on npm. Staged versions go live
+# only after a maintainer approves them with 2FA on npmjs.com (Staged Packages tab)
+# or with `npm stage approve <id>`.
+#
+# Auth: Trusted Publishing (OIDC) once each package has it configured on npmjs.com.
+# Until then (first release only) a stage-only granular token in the NPM_TOKEN secret.
 on:
   push:
     tags: ['v*']
 permissions:
   contents: read
-  id-token: write
 jobs:
-  publish:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org
+          node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: npm publish --workspaces --access public --provenance
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: packages/*/dist
+
+  stage:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: packages
+      - run: npm install -g npm@^11.15.0
+      - name: Stage each package (sdk first)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for p in sdk mcp agentkit goat eliza ai-sdk; do
+            echo "::group::$p"
+            (cd packages/$p && ls dist >/dev/null && npm stage publish --access public --ignore-scripts)
+            echo "::endgroup::"
+          done
