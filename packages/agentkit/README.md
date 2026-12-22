@@ -19,4 +19,6 @@ const agentkit = await AgentKit.from({
 | `lightrail_swap` | yes | Swap or bridge from the agent wallet (EVM) |
 | `lightrail_transfer_status` | yes | Has the bridge transfer arrived |
 
-Keys come from [lightrail.exchange/agent-keys](https://www.lightrail.exchange/agent-keys) with spending caps. MIT
+Keys come from [lightrail.exchange/agent-keys](https://www.lightrail.exchange/agent-keys) with spending caps.
+
+Fees: free to use. Swaps and bridges carry LightRail's fee of at most 0.5% (stated as `feeBps` in every quote), plus any fee the route's own source adds, and network gas paid by the sending wallet. MIT

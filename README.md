@@ -50,6 +50,13 @@ It is listed in the official MCP Registry as `io.github.coagulalabs/lightrail`.
 
 Chains include Ethereum, Base, Arbitrum, Optimism, Polygon, BNB Chain, Avalanche and more; `lightrail_list_chains` has the full list. Tokens can be symbols (`USDC`) or addresses; amounts are human decimals (`"25"`).
 
+## Fees
+
+- The packages, quotes, swap links and the MCP server cost nothing to use.
+- **Swaps and bridges:** LightRail's fee is at most **0.5%** of the amount sold. It goes to LightRail's fee wallet, and every quote response states it (`feeBps`, currently 50). Some routes add their own source's fee as well. Rubic routes, for example, total 1%: 0.5% to LightRail and 0.5% to Rubic.
+- **Network gas** is paid by the wallet that sends the transaction. Quotes estimate it.
+- A referrer wallet named in a swap link gets credit for the trade. That changes nothing in what the trader pays.
+
 ## More
 
 - Machine-readable docs: [llms.txt](https://www.lightrail.exchange/llms.txt), [OpenAPI](https://www.lightrail.exchange/openapi.json), [A2A agent card](https://www.lightrail.exchange/.well-known/agent-card.json)

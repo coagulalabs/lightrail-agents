@@ -16,4 +16,6 @@ It forwards to the hosted server at `https://www.lightrail.exchange/api/agent/mc
 - Set `LIGHTRAIL_API_KEY` (from [lightrail.exchange/agent-keys](https://www.lightrail.exchange/agent-keys)) for transaction building, transfer status, staking, portfolio and market data tools.
 - `LIGHTRAIL_MCP_URL` overrides the endpoint.
 
-Registry name: `io.github.coagulalabs/lightrail`. MIT
+Registry name: `io.github.coagulalabs/lightrail`.
+
+Fees: free to use. Swaps and bridges carry LightRail's fee of at most 0.5% (stated as `feeBps` in every quote), plus any fee the route's own source adds, and network gas paid by the sending wallet. MIT

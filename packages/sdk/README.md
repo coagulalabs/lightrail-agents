@@ -16,4 +16,4 @@ swapLinkAction({ fromChainId: 42161, toChainId: 8453, fromToken: 'USDC', toToken
 
 `client.callTool(name, args)` reaches any of LightRail's MCP tools directly.
 
-MIT
+Fees: free to use. Swaps and bridges carry LightRail's fee of at most 0.5% (stated as `feeBps` in every quote), plus any fee the route's own source adds, and network gas paid by the sending wallet. MIT

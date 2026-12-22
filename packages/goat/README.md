@@ -13,4 +13,6 @@ const tools = await getOnChainTools({
 });
 ```
 
-Tools: `lightrail_get_quotes` and `lightrail_swap_link` (no key), `lightrail_swap` and `lightrail_transfer_status` (agent key from [lightrail.exchange/agent-keys](https://www.lightrail.exchange/agent-keys)). MIT
+Tools: `lightrail_get_quotes` and `lightrail_swap_link` (no key), `lightrail_swap` and `lightrail_transfer_status` (agent key from [lightrail.exchange/agent-keys](https://www.lightrail.exchange/agent-keys)).
+
+Fees: free to use. Swaps and bridges carry LightRail's fee of at most 0.5% (stated as `feeBps` in every quote), plus any fee the route's own source adds, and network gas paid by the sending wallet. MIT
