@@ -1,5 +1,7 @@
 # @lightrail-exchange/mcp
 
+[![LightRail MCP server](https://mcprush.com/badge/lightrail-mcp/card.svg)](https://mcprush.com/to/lightrail-mcp?ref=badge)
+
 [LightRail](https://www.lightrail.exchange) as a stdio MCP server: best-route swap and bridge quotes across every major DEX and bridge aggregator, and unsigned, pre-simulated transactions for your agent's own wallet. Non-custodial.
 
 ```json

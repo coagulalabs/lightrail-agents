@@ -1,5 +1,7 @@
 # LightRail for AI agents
 
+[![LightRail MCP server](https://mcprush.com/badge/lightrail-mcp/card.svg)](https://mcprush.com/to/lightrail-mcp?ref=badge)
+
 [LightRail](https://www.lightrail.exchange) finds the best route for a token swap or cross-chain bridge by asking every major DEX and bridge aggregator at once, then hands back an unsigned, pre-simulated transaction for the agent's own wallet to sign. It never holds funds.
 
 This repo has the MCP server and drop-in plugins for the agent frameworks builders already use. Quotes and swap links need **no API key**.
