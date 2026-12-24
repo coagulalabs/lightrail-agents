@@ -3,8 +3,8 @@ name: Publish to npm
 # only after a maintainer approves them with 2FA on npmjs.com (Staged Packages tab)
 # or with `npm stage approve <id>`.
 #
-# Auth: Trusted Publishing (OIDC) once each package has it configured on npmjs.com.
-# Until then (first release only) a stage-only granular token in the NPM_TOKEN secret.
+# Auth: npm Trusted Publishing (OIDC). Each package trusts this repo and
+# workflow file on npmjs.com, so no npm token is stored anywhere.
 on:
   push:
     tags: ['v*']
@@ -43,8 +43,6 @@ jobs:
           path: packages
       - run: npm install -g npm@^11.15.0
       - name: Stage each package (sdk first)
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for p in sdk mcp agentkit goat eliza ai-sdk; do
             echo "::group::$p"
